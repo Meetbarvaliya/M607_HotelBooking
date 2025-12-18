@@ -1,0 +1,89 @@
+
+<%- include('partials/header', { title: title }) %>
+
+
+<h1 class="page-title">Admin Panel</h1>
+
+<!-- Section 1: Add New Hotel Form -->
+<div class="admin-card">
+    <h2>Add New Hotel</h2>
+    
+    <form action="/admin/manage-hotels/add" method="POST" class="auth-form">
+        <div class="form-group">
+            <label for="name">Hotel Name</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+            <label for="city">City</label>
+            <input type="text" id="city" name="city" required>
+        </div>
+        <div class="form-group">
+            <label for="address">Address</label>
+            <input type="text" id="address" name="address" required>
+        </div>
+        <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+            <label for="image_url">Image URL</label>
+            <input type="text" id="image_url" name="image_url" placeholder="e.g., https://placehold.co/600x400">
+        </div>
+        <div class="form-group-inline">
+            <div class="form-group">
+                <label for="latitude">Latitude</label>
+                <input type="text" id="latitude" name="latitude" placeholder="e.g., 51.509865">
+            </div>
+            <div class="form-group">
+                <label for="longitude">Longitude</label>
+                <input type="text" id="longitude" name="longitude" placeholder="e.g., -0.118092">
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Add Hotel</button>
+    </form>
+</div>
+
+<!-- Section 2: List of Existing Hotels -->
+<div class="admin-card">
+    <h2>Manage Existing Hotels</h2>
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>City</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% if (hotels && hotels.length > 0) { %>
+                <% hotels.forEach(hotel => { %>
+                    <tr>
+                        <td><%= hotel.name %></td>
+                        <td><%= hotel.city %></td>
+                        <td class="admin-actions"> <!-- NEW class for styling -->
+                            
+                            <!-- "Edit" is now a link to a new page -->
+                            <a href="/admin/manage-hotels/edit/<%= hotel.id %>" class="btn btn-sm">Edit</a>
+                            
+                            <!-- "Delete" is now a mini-form -->
+                            <form action="/admin/manage-hotels/delete/<%= hotel.id %>" method="POST">
+                                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }) %>
+            <% } else { %>
+                <tr>
+                    <td colspan="3">No hotels found.</td>
+                </tr>
+            <% } %>
+        </tbody>
+    </table>
+</div>
+
+>
+</main>
+
+
+<%- include('partials/footer') %>
+

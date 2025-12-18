@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- We'll pass the 'title' variable from our server -->
+  <title><%= typeof title !== 'undefined' ? title : 'Hotel Booking' %></title>
+  
+  <!-- Link to our stylesheet -->
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <nav class="main-nav">
+    <a href="/" class="logo">StudentBookings</a>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/hotels">Hotels</a></li>
+      
+    
+      <% if (typeof user !== 'undefined' && user) { %>
+        
+        <!-- Show Admin link if user is an admin -->
+        <% if (user.role === 'ADMIN') { %>
+          <li><a href="/admin/reports">Reports</a></li> <!-- NEW LINK -->
+          <li><a href="/admin/manage-hotels">Manage Hotels</a></li>
+        <% } %>
+
+        <li><a href="/dashboard">My Dashboard</a></li>
+        <li><a href="/logout">Logout</a></li>
+      
+      <% } else { %>
+        
+        <li><a href="/login">Login</a></li>
+        <li><a href="/register">Register</a></li>
+      
+      <% } %>
+    </ul>
+  </nav>
+
+  <!-- This container will wrap all our page content -->
+  <main class="container">
+

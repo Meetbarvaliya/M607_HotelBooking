@@ -1,0 +1,54 @@
+<%- include('partials/header', { title: title }) %>
+
+
+
+<h1 class="page-title">Edit Hotel: <%= hotel.name %></h1>
+
+
+<div class="admin-card">
+    <form action="/admin/manage-hotels/edit/<%= hotel.id %>" method="POST" class="auth-form">
+        
+        <div class="form-group">
+            <label for="name">Hotel Name</label>
+            <!-- Pre-fill the value -->
+            <input type="text" id="name" name="name" value="<%= hotel.name %>" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="city">City</label>
+            <input type="text" id="city" name="city" value="<%= hotel.city %>" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="address">Address</label>
+            <input type="text" id="address" name="address" value="<%= hotel.address || '' %>" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="description">Description</label>
+            <!-- For textareas, the value goes between the tags -->
+            <textarea id="description" name="description" rows="3"><%= hotel.description || '' %></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="image_url">Image URL</label>
+            <input type="text" id="image_url" name="image_url" value="<%= hotel.image_url || '' %>">
+        </div>
+        
+        <div class="form-group-inline">
+            <div class="form-group">
+                <label for="latitude">Latitude</label>
+                <input type="text" id="latitude" name="latitude" value="<%= hotel.latitude || '' %>">
+            </div>
+            <div class="form-group">
+                <label for="longitude">Longitude</label>
+                <input type="text" id="longitude" name="longitude" value="<%= hotel.longitude || '' %>">
+            </div>
+        </div>
+        
+        <button type="submit" class="btn">Update Hotel</button>
+    </form>
+</div>
+
+
+<%- include('partials/footer') %>

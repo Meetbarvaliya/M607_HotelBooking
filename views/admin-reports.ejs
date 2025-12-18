@@ -1,0 +1,27 @@
+<%- include('partials/header', { title: title }) %>
+
+<h1 class="page-title">Admin Reports</h1>
+
+<!-- NEW: Stats Cards Grid -->
+<div class="stats-grid">
+  <div class="stat-card">
+    <h3>Total Revenue</h3>
+ 
+    <p>€<%= (stats.total_revenue || 0).toFixed(2) %></p>
+  </div>
+  <div class="stat-card">
+    <h3>Total Bookings</h3>
+    <p><%= stats.total_bookings || 0 %></p>
+  </div>
+  <div class="stat-card">
+    <h3>Total Users</h3>
+    <p><%= stats.total_users || 0 %></p>
+  </div>
+  <div class="stat-card">
+    <h3>Total Hotels</h3>
+    <p><%= stats.total_hotels || 0 %></p>
+  </div>
+</div>
+
+
+<%- include('partials/footer') %>

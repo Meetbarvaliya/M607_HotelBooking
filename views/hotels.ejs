@@ -1,0 +1,48 @@
+<%- include('partials/header', { title: title }) %>
+
+<h1 class="page-title">Search for Hotels</h1>
+
+<!-- NEW: Search Bar -->
+<div class="search-bar-container">
+  <form action="/hotels" method="GET" class="search-form-inline">
+    <div class="form-group">
+      <label for="search">Search by Name or City</label>
+      <!-- This value pre-fills the search box with what you searched for -->
+      <input type="text" id="search" name="search" placeholder="e.g., London or 'Grand Hotel'" 
+             value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>">
+    </div>
+    <button type="submit" class="btn">Search</button>
+  </form>
+</div>
+<!-- End of Search Bar -->
+
+
+<!-- This is your existing hotel list logic -->
+<div class="hotel-list">
+  
+  <% if (hotels && hotels.length > 0) { %>
+    
+    <% hotels.forEach(hotel => { %>
+      <div class="hotel-card">
+        <img src="<%= hotel.image_url || 'https://placehold.co/600x400/2c3e50/FFFFFF?text=Hotel' %>" alt="<%= hotel.name %>">
+        <div class="hotel-card-content">
+          <h3><%= hotel.name %></h3>
+          <p><strong><%= hotel.city %></strong></p>
+          <p><%= hotel.description.substring(0, 100) %>...</p>
+          
+          <!-- This link now points to the correct details page -->
+          <a href="/hotels/<%= hotel.id %>" class="btn">View Details</a>
+        </div>
+      </div>
+    <% }) %>
+    
+  <% } else { %>
+    <!-- This message shows if no hotels match the search -->
+    <p>No hotels found matching your search. Try broadening your terms.</p>
+  <% } %>
+  
+</div>
+
+
+<%- include('partials/footer') %>
+

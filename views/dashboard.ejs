@@ -1,0 +1,76 @@
+<%- include('partials/header', { title: title }) %>
+
+
+<% if (successMessage) { %>
+  <div class="flash-message success">
+    <%= successMessage %>
+  </div>
+<% } %>
+<% if (errorMessage) { %>
+  <div class="flash-message error">
+    <%= errorMessage %>
+  </div>
+<% } %>
+<!-- End of Flash Message Area -->
+
+
+<h1 class="page-title">My Dashboard</h1>
+
+<!-- Existing "My Bookings" Section -->
+<h3>My Bookings</h3>
+<div class="dashboard-list">
+  
+  <% if (bookings && bookings.length > 0) { %>
+    
+    <% bookings.forEach(booking => { %>
+      <div class="dashboard-item">
+        <div class="dashboard-item-info">
+          <h4><%= booking.hotel_name %></h4>
+          <p><strong>Room:</strong> <%= booking.room_type %></p>
+          <p>
+            <strong>Dates:</strong> 
+            <%= new Date(booking.check_in_date).toLocaleDateString() %> - 
+            <%= new Date(booking.check_out_date).toLocaleDateString() %>
+          </p>
+        </div>
+        <div class="dashboard-item-price">
+          €<%= Number(booking.total_price).toFixed(2) %>
+        </div>
+      </div>
+    <% }) %>
+    
+  <% } else { %>
+    <!-- If user has no bookings -->
+    <div class="dashboard-empty">
+      <p>You have not made any bookings yet.</p>
+      <a href="/hotels" class="btn" style="width: auto;">Browse Hotels</a>
+    </div>
+  <% } %>
+</div>
+<!-- End of "My Bookings" -->
+
+
+<!-- NEW: "My Profile" Section -->
+<h3 style="margin-top: 30px;">My Profile</h3>
+<div class="admin-card profile-form-container">
+  <form action="/profile/update" method="POST">
+    
+    <div class="form-group">
+      <label for="email">Email</label>
+      <!-- We pre-fill the email and make it 'disabled' so they can't change it -->
+      <input type="email" id="email" name="email" value="<%= user.email %>" disabled>
+      <small>Email address cannot be changed.</small>
+    </div>
+    
+    <div class="form-group">
+      <label for="name">Name</label>
+      <!-- We pre-fill the name, but they can edit it -->
+      <input type="text" id="name" name="name" value="<%= user.name %>" required>
+    </div>
+    
+    <button type="submit" class="btn">Update Profile</button>
+  </form>
+</div>
+
+<%- include('partials/footer') %>
+

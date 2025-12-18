@@ -1,0 +1,20 @@
+<%- include('partials/header', { title: title }) %>
+
+
+<div class="hero">
+  <h1>Welcome to StudentBookings</h1>
+  <p>Find the best hotels for your student budget. Simple and easy.</p>
+  
+ 
+  <form action="/hotels" method="GET" class="search-form">
+    <div class="form-group">
+      <input type="text" name="search" placeholder="Search by city or hotel name..." class="hero-search-input">
+    </div>
+    <button type="submit" class="btn">Search</button>
+  </form>
+  
+</div>
+
+
+<%- include('partials/footer') %>
+

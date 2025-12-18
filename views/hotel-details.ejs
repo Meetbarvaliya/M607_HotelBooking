@@ -1,0 +1,119 @@
+<%- include('partials/header', { title: title }) %>
+
+
+<% if (errorMessage) { %>
+  <div class="flash-message error">
+    <%= errorMessage %>
+  </div>
+<% } %>
+<!-- End of Flash Message Area -->
+
+
+<div class="hotel-detail-grid">
+  
+  <!-- Left Column: Image & Details -->
+  <div class="hotel-detail-info">
+    <img src="<%= hotel.image_url || 'https://placehold.co/600x400/2c3e50/FFFFFF?text=Hotel' %>" 
+         alt="<%= hotel.name %>" class="hotel-detail-img">
+    
+    <h1 class="page-title"><%= hotel.name %></h1>
+    <p><strong><%= hotel.city %></strong></p>
+    <p><%= hotel.address %></p>
+    <p><%= hotel.description %></p>
+  </div>
+  
+  <!-- Right Column: Map & Rooms -->
+  <div class="hotel-detail-booking">
+    <h3>Hotel Location</h3>
+    <div id="map"></div>
+    
+    <h2 style="margin-top: 20px;">Available Rooms</h2>
+
+    <div class="room-list">
+      
+      <% if (rooms && rooms.length > 0) { %>
+        
+        <% rooms.forEach(room => { %>
+          <div class="room-card">
+            
+            <div class="room-card-info">
+              <h4><%= room.room_type %></h4>
+              <p>Sleeps: <%= room.capacity %></p>
+              <p class="room-price"><strong>€<%= Number(room.price_per_night).toFixed(2) %></strong> / night</p>
+            </div>
+            
+            <div class="room-card-booking">
+              <% if (user) { %>
+                <!-- If user is logged in, show booking form -->
+                <form action="/bookings/new" method="POST" class="booking-form">
+                  
+                  <!-- Hidden inputs to send data to server -->
+                  <input type="hidden" name="roomId" value="<%= room.id %>">
+                  <input type="hidden" name="pricePerNight" value="<%= room.price_per_night %>">
+                  
+                  <div class="form-group">
+                    <label for="checkInDate-<%= room.id %>">Check-in</label>
+                    <input type="date" id="checkInDate-<%= room.id %>" name="checkInDate" required>
+                  </div>
+                  
+                  <div class="form-group">
+                    <label for="checkOutDate-<%= room.id %>">Check-out</label>
+                    <input type="date" id="checkOutDate-<%= room.id %>" name="checkOutDate" required>
+                  </div>
+                  
+                  <button type="submit" class="btn">Book Now</button>
+                </form>
+                
+              <% } else { %>
+                <!-- If user is logged out, show link to login -->
+                <a href="/login" class="btn">Login to Book</a>
+              <% } %>
+            </div>
+            
+          </div>
+        <% }) %>
+        
+      <% } else { %>
+        <p>This hotel has no rooms listed at this time.</p>
+      <% } %>
+      
+    </div>
+    
+  </div>
+  
+</div>
+
+
+<!-- Google Maps Script -->
+<script>
+  function initMap() {
+    // Check if latitude and longitude are valid numbers
+    const lat = parseFloat('<%= hotel.latitude %>');
+    const lng = parseFloat('<%= hotel.longitude %>');
+
+    if (!isNaN(lat) && !isNaN(lng)) {
+      const hotelLocation = { lat: lat, lng: lng };
+      
+      const map = new google.maps.Map(document.getElementById('map'), {
+        zoom: 15,
+        center: hotelLocation,
+      });
+      
+      new google.maps.Marker({
+        position: hotelLocation,
+        map: map,
+        title: '<%= hotel.name %>',
+      });
+    } else {
+      // Fallback if coordinates are bad
+      document.getElementById('map').innerText = 'Map data is not available for this hotel.';
+    }
+  }
+</script>
+
+<script async
+    src="https://maps.googleapis.com/maps/api/js?key=<%= apiKey %>&callback=initMap">
+</script>
+
+<%- include('partials/footer') %>
+
